@@ -1,0 +1,26 @@
+[
+  {
+    "question": "List employees in the Engineering department",
+    "sql": "SELECT e.employee_id, e.first_name, e.last_name, e.job_title, e.salary\nFROM employees e\nJOIN departments d ON d.department_id = e.department_id\nWHERE d.department_name = 'Engineering';",
+    "schema_name": "hr",
+    "dialect": "sqlite"
+  },
+  {
+    "question": "What is the average salary by department?",
+    "sql": "SELECT d.department_name,\n       AVG(e.salary) AS avg_salary,\n       COUNT(*) AS employee_count\nFROM employees e\nJOIN departments d ON d.department_id = e.department_id\nGROUP BY d.department_name\nORDER BY avg_salary DESC;",
+    "schema_name": "hr",
+    "dialect": "sqlite"
+  },
+  {
+    "question": "Show employees who work on more than one project",
+    "sql": "SELECT e.employee_id, e.first_name, e.last_name, COUNT(ep.project_id) AS project_count\nFROM employees e\nJOIN employee_projects ep ON ep.employee_id = e.employee_id\nGROUP BY e.employee_id, e.first_name, e.last_name\nHAVING COUNT(ep.project_id) > 1;",
+    "schema_name": "hr",
+    "dialect": "sqlite"
+  },
+  {
+    "question": "Find the highest paid employee in each department",
+    "sql": "SELECT d.department_name, e.first_name, e.last_name, e.salary\nFROM employees e\nJOIN departments d ON d.department_id = e.department_id\nWHERE e.salary = (\n    SELECT MAX(e2.salary)\n    FROM employees e2\n    WHERE e2.department_id = e.department_id\n);",
+    "schema_name": "hr",
+    "dialect": "sqlite"
+  }
+]
